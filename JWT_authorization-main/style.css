@@ -1,0 +1,144 @@
+*{box-sizing:border-box;font-family:Segoe UI}
+
+body{
+ background:linear-gradient(120deg,#5865f2,#8b5cf6);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ height:100vh;
+ margin:0;
+}
+
+/* AUTH */
+
+.auth-card{
+ background:white;
+ padding:30px;
+ width:320px;
+ border-radius:12px;
+ box-shadow:0 15px 40px rgba(0,0,0,.25);
+ text-align:center;
+ animation:pop .4s ease;
+}
+
+@keyframes pop{
+ from{transform:scale(.8);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+
+input{
+ width:100%;
+ padding:12px;
+ margin:10px 0;
+ border:1px solid #ddd;
+ border-radius:6px;
+ font-size:14px;
+}
+
+button{
+ width:100%;
+ padding:12px;
+ border:none;
+ border-radius:6px;
+ background:#5865f2;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+button:hover{opacity:.85}
+
+.outline{
+ background:white;
+ color:#5865f2;
+ border:2px solid #5865f2;
+}
+
+#status{
+ margin-top:10px;
+ font-size:14px;
+}
+
+/* CHAT */
+
+.chat-wrapper{
+ width:420px;
+ height:550px;
+ background:white;
+ border-radius:14px;
+ display:flex;
+ flex-direction:column;
+ box-shadow:0 20px 40px rgba(0,0,0,.3);
+}
+
+header{
+ background:#5865f2;
+ color:white;
+ padding:15px;
+ display:flex;
+ justify-content:space-between;
+}
+
+#chatBox{
+ flex:1;
+ padding:15px;
+ overflow-y:auto;
+}
+
+.msg{
+ margin-bottom:10px;
+ background:#f1f1f1;
+ padding:8px 12px;
+ border-radius:8px;
+ width:fit-content;
+ max-width:80%;
+}
+
+footer{
+ display:flex;
+ padding:10px;
+ border-top:1px solid #eee;
+}
+
+footer input{
+ flex:1;
+}
+button:active{
+ transform:scale(.97);
+}
+
+.loader{
+ border:3px solid #eee;
+ border-top:3px solid white;
+ border-radius:50%;
+ width:18px;
+ height:18px;
+ animation:spin .8s linear infinite;
+ margin:auto;
+}
+
+@keyframes spin{
+ 100%{transform:rotate(360deg)}
+}
+
+.toast{
+ position:fixed;
+ top:20px;
+ right:20px;
+ background:#222;
+ color:white;
+ padding:12px 18px;
+ border-radius:6px;
+ opacity:0;
+ transform:translateY(-20px);
+ transition:.4s;
+}
+
+.toast.show{
+ opacity:1;
+ transform:translateY(0);
+}
+
+.toast.success{background:#2ecc71}
+.toast.error{background:#e74c3c}
